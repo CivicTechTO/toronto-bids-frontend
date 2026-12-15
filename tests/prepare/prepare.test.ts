@@ -46,14 +46,6 @@ describe('prepare() over the committed fixture', () => {
     expect(collapsed.length).toBeGreaterThan(0);
   });
 
-  it('compositeCalls group every line exactly once, sorted by call_number', () => {
-    const lineTotal = p.compositeCalls.reduce((n, c) => n + c.lines.length, 0);
-    expect(lineTotal).toBe(doc.composite_awards.length);
-    const callNumbers = p.compositeCalls.map((c) => c.call_number);
-    expect(callNumbers).toEqual([...callNumbers].sort((a, b) => a.localeCompare(b, 'en-CA')));
-    expect(new Set(callNumbers).size).toBe(callNumbers.length);
-  });
-
   it('headline is consistent with the document', () => {
     expect(p.headline.solicitations).toBe(doc.solicitations.length);
     expect(p.headline.supplierCount).toBe(doc.suppliers.length);
@@ -118,6 +110,12 @@ describe('prepare() over the committed fixture', () => {
     expect(p2.dedupedAwardsByDoc.size).toBe(
       clone.solicitations.length + new Set(clone.unlinked_awards.map((a) => a.document_number)).size,
     );
+  });
+
+  it('prepares an export without composite_awards (retired in backend #386)', () => {
+    const raw = JSON.parse(readFileSync(FIXTURE, 'utf8'));
+    delete raw.composite_awards;
+    expect(() => prepare(validateExport(raw))).not.toThrow();
   });
 });
 

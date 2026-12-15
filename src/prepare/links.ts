@@ -40,7 +40,7 @@ export function buildBridge(councilItems: CouncilItem[]): Bridge {
  * City awards come from the caller's deduped-by-document map (which may
  * include unlinked documents — those get `sol: null`); bids come from
  * council items, solicitation-nested bids, and `unlinked_bids`. Totals are
- * one SumResult per keyspace — cityAwards, composite, noncompetitive —
+ * one SumResult per keyspace — cityAwards, noncompetitive —
  * and are NEVER merged into a single figure (data rule 3).
  *
  * The slug layer (buildSupplierSlugs) deliberately maps two supplier_ids
@@ -74,13 +74,11 @@ export function buildSupplierRollups(
         slug,
         supplier,
         awards: [],
-        compositeAwards: [],
         noncompetitive: [],
         bids: [],
         suspended: [],
         totals: {
           cityAwards: { total: 0, counted: 0, skipped: 0 },
-          composite: { total: 0, counted: 0, skipped: 0 },
           noncompetitive: { total: 0, counted: 0, skipped: 0 },
         },
       };
@@ -95,11 +93,6 @@ export function buildSupplierRollups(
       if (award.supplier_id === null) continue;
       byId.get(award.supplier_id)?.awards.push({ document_number, sol: s, award });
     }
-  }
-
-  for (const comp of doc.composite_awards) {
-    if (comp.supplier_id === null) continue;
-    byId.get(comp.supplier_id)?.compositeAwards.push(comp);
   }
 
   for (const nc of doc.noncompetitive) {
@@ -135,9 +128,7 @@ export function buildSupplierRollups(
         verdict: a.award.award_amount_verdict,
       })),
     );
-    rollup.totals.composite = sumAwardNumeric(
-      rollup.compositeAwards.map((c) => ({ numeric: c.award_value_numeric, verdict: null })),
-    );
+
     rollup.totals.noncompetitive = sumAwardNumeric(
       rollup.noncompetitive.map((n) => ({
         numeric: n.contract_amount_numeric,

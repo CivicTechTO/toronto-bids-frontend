@@ -3,8 +3,8 @@
 // count shrank by more than 20% — the archive never silently shrinks.
 import type { ExportDoc } from './types';
 
-// Keys: solicitations, awards, bids, noncompetitive, suppliers, council_items,
-// composite_awards. bids = council-nested + solicitation-nested + unlinked.
+// Keys: solicitations, awards, bids, noncompetitive, suppliers, council_items.
+// bids = council-nested + solicitation-nested + unlinked.
 export function countsOf(doc: ExportDoc): Record<string, number> {
   return {
     solicitations: doc.solicitations.length,

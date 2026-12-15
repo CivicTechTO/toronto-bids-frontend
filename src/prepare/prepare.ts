@@ -1,7 +1,7 @@
 // The prepare step: turns a validated ExportDoc into everything the pages need.
 // Pure except getPrepared(), which reads the export file once and caches.
 import { readFile } from 'node:fs/promises';
-import type { AwardRow, CompositeCall, DedupedAward, ExportDoc, Headline, Prepared } from './types';
+import type { AwardRow, DedupedAward, ExportDoc, Headline, Prepared } from './types';
 import { validateExport } from './validate';
 import { sumAwardNumeric, sumAwardNumericExcludingOutliers } from './amounts';
 import { dedupeAwards } from './awards';
@@ -9,24 +9,6 @@ import { buildSupplierSlugs, wsSlug } from './slugs';
 import { buildBridge, buildSupplierRollups } from './links';
 import { countsOf } from './guard';
 
-function buildCompositeCalls(doc: ExportDoc): CompositeCall[] {
-  const byCall = new Map<string, CompositeCall>();
-  for (const line of doc.composite_awards) {
-    let call = byCall.get(line.call_number);
-    if (!call) {
-      call = { call_number: line.call_number, reference: null, title: null, lines: [], total: { total: 0, counted: 0, skipped: 0 } };
-      byCall.set(line.call_number, call);
-    }
-    call.lines.push(line);
-    call.reference ??= line.reference; // first non-null wins
-    call.title ??= line.title;
-  }
-  const calls = [...byCall.values()].sort((a, b) => a.call_number.localeCompare(b.call_number, 'en-CA'));
-  for (const call of calls) {
-    call.total = sumAwardNumeric(call.lines.map((l) => ({ numeric: l.award_value_numeric, verdict: null })));
-  }
-  return calls;
-}
 
 export function prepare(doc: ExportDoc): Prepared {
   const dedupedAwardsByDoc = new Map<string, DedupedAward[]>();
@@ -91,7 +73,7 @@ export function prepare(doc: ExportDoc): Prepared {
   };
   return {
     doc, generatedAt: doc.meta.generated_at, dedupedAwardsByDoc, bridge,
-    supplierSlugById, wsSlugByNumber, rollupsBySlug, compositeCalls: buildCompositeCalls(doc),
+    supplierSlugById, wsSlugByNumber, rollupsBySlug,
     councilByRef, solByDoc, headline, counts,
   };
 }

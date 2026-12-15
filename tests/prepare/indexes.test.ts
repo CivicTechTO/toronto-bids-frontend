@@ -60,8 +60,8 @@ function rollup(over: Partial<SupplierRollup> & Pick<SupplierRollup, 'slug'>): S
       supplier_id: 1, supplier_key: 'ACME LTD', display_name: 'Acme Ltd', variants: [],
       first_seen: '2026-01-01', last_seen: '2026-07-18',
     },
-    awards: [], compositeAwards: [], noncompetitive: [], bids: [], suspended: [],
-    totals: { cityAwards: zero(), composite: zero(), noncompetitive: zero() },
+    awards: [], noncompetitive: [], bids: [], suspended: [],
+    totals: { cityAwards: zero(), noncompetitive: zero() },
     ...over,
   };
 }
@@ -70,7 +70,7 @@ function exportDoc(over: Partial<ExportDoc>): ExportDoc {
   return {
     meta: { generated_at: '2026-07-18T05:30:00Z', counts: {}, sources: [] },
     solicitations: [], noncompetitive: [], suspended_firms: [], suppliers: [],
-    capital_projects: [], composite_awards: [], council_items: [],
+    capital_projects: [], council_items: [],
     unlinked_ariba_postings: [], unlinked_awards: [], unlinked_bids: [], buyers: [], ...over,
   };
 }
@@ -80,7 +80,7 @@ function prepared(over: Partial<Prepared>): Prepared {
     doc: exportDoc({}), generatedAt: '2026-07-18T05:30:00Z',
     dedupedAwardsByDoc: new Map(), bridge: { refToDoc: new Map(), docToRefs: new Map() },
     supplierSlugById: new Map(), wsSlugByNumber: new Map(),
-    rollupsBySlug: new Map(), compositeCalls: [],
+    rollupsBySlug: new Map(),
     councilByRef: new Map(), solByDoc: new Map(),
     headline: {
       solicitations: 0, awardedTotal: zero(), awardedTotalTrimmed: zero(), outlierAwardCount: 0,
@@ -153,7 +153,7 @@ describe('buildSupplierIndex', () => {
       slug: 'acme-ltd',
       awards: [{ document_number: '1000000001', sol: null, award: deduped({}) }],
       bids: [{ reference: '2023.PW1.1', document_number: null, bid: bid({}) }],
-      totals: { cityAwards: { total: 1000, counted: 1, skipped: 0 }, composite: zero(), noncompetitive: zero() },
+      totals: { cityAwards: { total: 1000, counted: 1, skipped: 0 }, noncompetitive: zero() },
     });
     const zeta = rollup({
       slug: 'zeta-corp',
