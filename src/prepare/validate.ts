@@ -17,7 +17,6 @@ const TOP_LEVEL_ARRAYS = [
   'suspended_firms',
   'suppliers',
   'capital_projects',
-  'composite_awards',
   'council_items',
   'unlinked_ariba_postings',
   'unlinked_awards',
@@ -107,13 +106,6 @@ export function validateExport(raw: unknown): ExportDoc {
     });
   }
 
-  if (Array.isArray(raw.composite_awards)) {
-    raw.composite_awards.forEach((c: unknown, i: number) => {
-      if (!isRecord(c) || typeof c.call_number !== 'string') {
-        problems.push(`composite_awards[${i}].call_number: missing or not a string`);
-      }
-    });
-  }
 
   if (Array.isArray(raw.buyers)) {
     raw.buyers.forEach((b: unknown, i: number) => {

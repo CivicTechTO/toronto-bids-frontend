@@ -84,7 +84,6 @@ describe('countsOf', () => {
       noncompetitive: 1,
       suppliers: 2,
       council_items: 1,
-      composite_awards: 3,
       portal_listings: 0,
       award_publications: 0,
       published_awards: 0,
@@ -121,6 +120,12 @@ describe('checkShrink', () => {
 
   it('reports every violated key', () => {
     expect(checkShrink({ bids: 100, awards: 100 }, { bids: 1, awards: 1 })).toHaveLength(2);
+  });
+
+  it('ignores a retired key that disappears (composite_awards, backend #386)', () => {
+    const previous = { solicitations: 100, composite_awards: 300 };
+    const current = { solicitations: 100 };
+    expect(checkShrink(previous, current)).toEqual([]);
   });
 });
 

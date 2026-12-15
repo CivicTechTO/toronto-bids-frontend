@@ -78,7 +78,6 @@ describe('prepare() over the committed fixture', () => {
     expect(p.counts.bids).toBe(p.headline.bidCount);
     expect(p.counts.suppliers).toBe(doc.suppliers.length);
     expect(p.counts.council_items).toBe(doc.council_items.length);
-    expect(p.counts.composite_awards).toBe(doc.composite_awards.length);
     expect(p.counts.noncompetitive).toBe(doc.noncompetitive.length);
   });
 
