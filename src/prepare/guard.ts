@@ -24,7 +24,7 @@ export function countsOf(doc: ExportDoc): Record<string, number> {
 
 // Keys the backend stopped exporting on purpose (toronto-bids #386). The last
 // deploy's counts.json may still list them; their disappearance is not a shrink.
-const RETIRED_KEYS = new Set(['composite_awards']);
+const RETIRED_KEYS = new Set(['composite_awards', 'award_publications', 'published_awards']);
 
 // Violation when current < 80% of previous on any key previous knows about.
 // Exactly 20% is allowed. previous === null (first deploy) never violates.

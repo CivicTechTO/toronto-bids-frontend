@@ -118,6 +118,12 @@ describe('checkShrink', () => {
     const current = { solicitations: 100 };
     expect(checkShrink(previous, current)).toEqual([]);
   });
+
+  it('ignores the retired buyer publication keys (backend #386)', () => {
+    const previous = { portal_listings: 5709, award_publications: 521, published_awards: 520 };
+    const current = { portal_listings: 5721, award_publications: 0, published_awards: 0 };
+    expect(checkShrink(previous, current)).toEqual([]);
+  });
 });
 
 
@@ -131,5 +137,8 @@ it('guards portal listings and published awards separately from City headline co
   const cityOnly = countsOf({ ...doc, buyers: [] });
   expect(counts.awards).toBe(cityOnly.awards);
   expect(counts.solicitations).toBe(cityOnly.solicitations);
-  expect(checkShrink({ portal_listings: 10, published_awards: 10 }, counts)).toHaveLength(2);
+  // published_awards is retired (backend #386); portal listings are still guarded.
+  const violations = checkShrink({ portal_listings: 10, published_awards: 10 }, counts);
+  expect(violations).toHaveLength(1);
+  expect(violations[0]).toContain('portal_listings');
 });
