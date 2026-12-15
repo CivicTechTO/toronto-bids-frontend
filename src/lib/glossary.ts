@@ -56,13 +56,6 @@ export const GLOSSARY: GlossaryEntry[] = [
     full: 'A City agency, board, or corporation — TTC, Toronto Police, Toronto Community Housing, the Zoo, and others — that runs procurement through its own portal. Their records are kept separate from the core City’s and are never merged into City-wide totals. Not to be confused with a City division (Transportation, Toronto Water, Parks), whose records live under Solicitations and Suppliers.',
   },
   {
-    id: 'composite-award',
-    term: 'Composite award / call (2009–2012)',
-    short:
-      'For 2009–2012, awards survive only as summary lines grouped under a numbered "call", not full solicitation records.',
-    full: 'For 2009–2012 the City’s published record survives only as composite award lines grouped under a numbered "call". For 2009–2011 those summary lines are the entire award record — there are no underlying solicitation or bid details.',
-  },
-  {
     id: 'suspended-firm',
     term: 'Suspended firm',
     short:
@@ -71,10 +64,10 @@ export const GLOSSARY: GlossaryEntry[] = [
   },
   {
     id: 'identifiers',
-    term: 'Record numbers (document, workspace, call, council)',
+    term: 'Record numbers (document, workspace, council)',
     short:
       'Each kind of record has its own numbering system; the archive never mixes them or adds across them.',
-    full: 'Each kind of record carries its own identifier — a 10-digit document number for competitive solicitations, a workspace number for non-competitive contracts, a call number for 2009–2012 composite awards, and a council reference for council decisions. These numbering systems never overlap, and the archive never presents a total that adds across them. The Data page documents each in full.',
+    full: 'Each kind of record carries its own identifier — a 10-digit document number for competitive solicitations, a workspace number for non-competitive contracts, and a council reference for council decisions. These numbering systems never overlap, and the archive never presents a total that adds across them. The Data page documents each in full.',
   },
 ];
 
