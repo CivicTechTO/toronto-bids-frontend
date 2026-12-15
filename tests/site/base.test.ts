@@ -20,7 +20,7 @@ describe('home page', () => {
   });
   it('links every spec page so none is orphaned', () => {
     const $ = loadPage('');
-    for (const path of ['/calls/', '/capital-projects/', '/suspended-firms/', '/buyers/']) {
+    for (const path of ['/capital-projects/', '/suspended-firms/', '/buyers/']) {
       expect($(`a[href="${path}"]`).length, `missing home link to ${path}`).toBeGreaterThanOrEqual(1);
     }
   });
@@ -50,11 +50,11 @@ describe('/about/ page', () => {
 });
 
 describe('404 page', () => {
-  it('explains the five keyspaces and offers search', () => {
+  it('explains the four keyspaces and offers search', () => {
     const html = loadFile('404.html');
     expect(html).toContain('document number');
     expect(html).toContain('workspace number');
-    expect(html).toContain('call number');
+    expect(html).not.toContain('call number');
     expect(html).toContain('council reference');
     expect(html).toContain('role="search"');
   });
@@ -70,10 +70,11 @@ describe('counts.json', () => {
       'noncompetitive',
       'suppliers',
       'council_items',
-      'composite_awards',
     ]) {
       expect(counts, `missing key ${key}`).toHaveProperty(key);
       expect(typeof counts[key]).toBe('number');
     }
+    // Retired with backend #386; the next deploy's shrink guard must not see it.
+    expect(counts).not.toHaveProperty('composite_awards');
   });
 });
