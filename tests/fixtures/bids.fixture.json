@@ -12,7 +12,6 @@
       "bid": 37,
       "council_item": 2,
       "background_pdf": 2,
-      "composite_award": 5,
       "sync_run": 3,
       "buyer": 4,
       "agency_solicitation": 1,
@@ -5773,78 +5772,6 @@
       "source": "ckan_pipeline",
       "first_seen": "2026-07-16 18:11:10",
       "last_seen": "2026-07-16 18:11:10"
-    }
-  ],
-  "composite_awards": [
-    {
-      "id": 7468,
-      "call_number": "005-2010",
-      "call_number_raw": "Tender Call 005-2010, Contract 10FS-52WS",
-      "reference": "2010.BD165.1",
-      "title": "General Services Contracts for the replacement of watermains, water service connections, sanitary sewers and storm sewers related to the Stand Alone Watermain Replacement Program in accordance with specifications as required by Technical Services. The Tender Call allowed the City to select up to six bidding contractors to perform work over a 24-month term. The determination with the respect to the number of contractors selected took into consideration the lowest overall prices that represented the best value to the City. An engineering estimate was established prior to the closing of the Tender Call, which was also a determining factor in the selection process. Each contractor selected by the City will be required to execute a General Services Contract. Task Orders will then be issued by the City to the contractors for all or part of any work listed in the Tender Call. The selected Contractors will each be awarded at least one Task Order with a minimum value of $500,000.00. The City reserves the right to cancel the contract with a contractor at any time after the minimum contract value has been achieved. The maximum value of each General Services Contract will be determined by the number of Task Orders completed by each contractor. A maximum cumulative amount per contractor will not exceed $20 million, net of GST and HST Recoveries.",
-      "supplier_name_raw": "614128 Ontario Ltd. o/a Trisan Construction",
-      "supplier_id": 526,
-      "award_value": "$20,000,000.00",
-      "award_value_numeric": 20000000,
-      "source": "bid_committee_composite",
-      "first_seen": "2026-07-17 01:24:32",
-      "last_seen": "2026-07-17 01:55:08"
-    },
-    {
-      "id": 7470,
-      "call_number": "005-2010",
-      "call_number_raw": "Tender Call 005-2010, Contract 10FS-52WS",
-      "reference": "2010.BD165.1",
-      "title": "General Services Contracts for the replacement of watermains, water service connections, sanitary sewers and storm sewers related to the Stand Alone Watermain Replacement Program in accordance with specifications as required by Technical Services. The Tender Call allowed the City to select up to six bidding contractors to perform work over a 24-month term. The determination with the respect to the number of contractors selected took into consideration the lowest overall prices that represented the best value to the City. An engineering estimate was established prior to the closing of the Tender Call, which was also a determining factor in the selection process. Each contractor selected by the City will be required to execute a General Services Contract. Task Orders will then be issued by the City to the contractors for all or part of any work listed in the Tender Call. The selected Contractors will each be awarded at least one Task Order with a minimum value of $500,000.00. The City reserves the right to cancel the contract with a contractor at any time after the minimum contract value has been achieved. The maximum value of each General Services Contract will be determined by the number of Task Orders completed by each contractor. A maximum cumulative amount per contractor will not exceed $20 million, net of GST and HST Recoveries.",
-      "supplier_name_raw": "Clearway Construction Inc.",
-      "supplier_id": 597,
-      "award_value": "$20,000,000.00",
-      "award_value_numeric": 20000000,
-      "source": "bid_committee_composite",
-      "first_seen": "2026-07-17 01:24:32",
-      "last_seen": "2026-07-17 01:55:08"
-    },
-    {
-      "id": 7472,
-      "call_number": "005-2010",
-      "call_number_raw": "Tender Call 005-2010, Contract 10FS-52WS",
-      "reference": "2010.BD165.1",
-      "title": "General Services Contracts for the replacement of watermains, water service connections, sanitary sewers and storm sewers related to the Stand Alone Watermain Replacement Program in accordance with specifications as required by Technical Services. The Tender Call allowed the City to select up to six bidding contractors to perform work over a 24-month term. The determination with the respect to the number of contractors selected took into consideration the lowest overall prices that represented the best value to the City. An engineering estimate was established prior to the closing of the Tender Call, which was also a determining factor in the selection process. Each contractor selected by the City will be required to execute a General Services Contract. Task Orders will then be issued by the City to the contractors for all or part of any work listed in the Tender Call. The selected Contractors will each be awarded at least one Task Order with a minimum value of $500,000.00. The City reserves the right to cancel the contract with a contractor at any time after the minimum contract value has been achieved. The maximum value of each General Services Contract will be determined by the number of Task Orders completed by each contractor. A maximum cumulative amount per contractor will not exceed $20 million, net of GST and HST Recoveries.",
-      "supplier_name_raw": "Comer Group Limited",
-      "supplier_id": 471,
-      "award_value": "$20,000,000.00",
-      "award_value_numeric": 20000000,
-      "source": "bid_committee_composite",
-      "first_seen": "2026-07-17 01:24:32",
-      "last_seen": "2026-07-17 01:55:08"
-    },
-    {
-      "id": 7471,
-      "call_number": "005-2010",
-      "call_number_raw": "Tender Call 005-2010, Contract 10FS-52WS",
-      "reference": "2010.BD165.1",
-      "title": "General Services Contracts for the replacement of watermains, water service connections, sanitary sewers and storm sewers related to the Stand Alone Watermain Replacement Program in accordance with specifications as required by Technical Services. The Tender Call allowed the City to select up to six bidding contractors to perform work over a 24-month term. The determination with the respect to the number of contractors selected took into consideration the lowest overall prices that represented the best value to the City. An engineering estimate was established prior to the closing of the Tender Call, which was also a determining factor in the selection process. Each contractor selected by the City will be required to execute a General Services Contract. Task Orders will then be issued by the City to the contractors for all or part of any work listed in the Tender Call. The selected Contractors will each be awarded at least one Task Order with a minimum value of $500,000.00. The City reserves the right to cancel the contract with a contractor at any time after the minimum contract value has been achieved. The maximum value of each General Services Contract will be determined by the number of Task Orders completed by each contractor. A maximum cumulative amount per contractor will not exceed $20 million, net of GST and HST Recoveries.",
-      "supplier_name_raw": "Kenco Construction Ltd.",
-      "supplier_id": 768,
-      "award_value": "$20,000,000.00",
-      "award_value_numeric": 20000000,
-      "source": "bid_committee_composite",
-      "first_seen": "2026-07-17 01:24:32",
-      "last_seen": "2026-07-17 01:55:08"
-    },
-    {
-      "id": 7469,
-      "call_number": "005-2010",
-      "call_number_raw": "Tender Call 005-2010, Contract 10FS-52WS",
-      "reference": "2010.BD165.1",
-      "title": "General Services Contracts for the replacement of watermains, water service connections, sanitary sewers and storm sewers related to the Stand Alone Watermain Replacement Program in accordance with specifications as required by Technical Services. The Tender Call allowed the City to select up to six bidding contractors to perform work over a 24-month term. The determination with the respect to the number of contractors selected took into consideration the lowest overall prices that represented the best value to the City. An engineering estimate was established prior to the closing of the Tender Call, which was also a determining factor in the selection process. Each contractor selected by the City will be required to execute a General Services Contract. Task Orders will then be issued by the City to the contractors for all or part of any work listed in the Tender Call. The selected Contractors will each be awarded at least one Task Order with a minimum value of $500,000.00. The City reserves the right to cancel the contract with a contractor at any time after the minimum contract value has been achieved. The maximum value of each General Services Contract will be determined by the number of Task Orders completed by each contractor. A maximum cumulative amount per contractor will not exceed $20 million, net of GST and HST Recoveries.",
-      "supplier_name_raw": "Rabcon Contractors Ltd.",
-      "supplier_id": 345,
-      "award_value": "$20,000,000.00",
-      "award_value_numeric": 20000000,
-      "source": "bid_committee_composite",
-      "first_seen": "2026-07-17 01:24:32",
-      "last_seen": "2026-07-17 01:55:08"
     }
   ],
   "council_items": [

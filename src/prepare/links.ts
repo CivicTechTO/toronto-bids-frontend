@@ -10,7 +10,7 @@ import type {
 import { sumAwardNumeric } from './amounts.ts';
 
 /**
- * Data rule 3: the five keyspaces never join, but one bridge legitimately
+ * Data rule 3: the four keyspaces never join, but one bridge legitimately
  * exists on the competitive spine — council bids that carry BOTH a council
  * `reference` and a solicitation `document_number`. Bids missing either
  * identifier (e.g. pre-2019 council bids with document_number null)

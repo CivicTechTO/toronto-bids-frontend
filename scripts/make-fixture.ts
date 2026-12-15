@@ -13,7 +13,6 @@ import { dirname } from 'node:path';
 import { validateExport } from '../src/prepare/validate.ts';
 import type {
   Buyer,
-  CompositeAward,
   CouncilItem,
   ExportDoc,
   Solicitation,
@@ -154,23 +153,6 @@ const nc = doc.noncompetitive.find((n) => n.reason !== null && n.contract_amount
 if (nc) report.push(`noncompetitive: ${nc.workspace_number}`);
 else missing.push('one noncompetitive row');
 
-// --- Composite call with >=2 distinct winners (first in call_number order) ---
-const byCall = new Map<string, CompositeAward[]>();
-for (const line of doc.composite_awards) {
-  const arr = byCall.get(line.call_number) ?? [];
-  arr.push(line);
-  byCall.set(line.call_number, arr);
-}
-let compositeLines: CompositeAward[] = [];
-for (const [call, lines] of byCall) {
-  if (new Set(lines.map((l) => l.supplier_name_raw)).size >= 2) {
-    compositeLines = lines;
-    report.push(`composite call with >=2 winners: ${call} (${lines.length} lines)`);
-    break;
-  }
-}
-if (compositeLines.length === 0) missing.push('composite call with >=2 winners');
-
 if (missing.length > 0) {
   console.error('STOP: could not satisfy required fixture criteria:\n- ' + missing.join('\n- '));
   process.exit(1);
@@ -253,7 +235,6 @@ for (const s of solicitations) {
 }
 for (const c of councilItems) for (const b of c.bids) addId(b.supplier_id);
 for (const n of noncompetitive) addId(n.supplier_id);
-for (const l of compositeLines) addId(l.supplier_id);
 for (const f of suspendedFirms) addId(f.supplier_id);
 const suppliers = doc.suppliers.filter((s) => supplierIds.has(s.supplier_id));
 
@@ -268,7 +249,6 @@ const fixture: ExportDoc = {
   suspended_firms: suspendedFirms,
   suppliers,
   capital_projects: capitalProjects,
-  composite_awards: compositeLines,
   council_items: councilItems,
   unlinked_ariba_postings: unlinkedPostings,
   unlinked_awards: [],
@@ -292,7 +272,6 @@ fixture.meta.counts = {
   bid: sum(fixture.council_items.map((c) => c.bids.length)) + sum(fixture.solicitations.map((s) => s.bids.length)) + fixture.unlinked_bids.length,
   council_item: fixture.council_items.length,
   background_pdf: sum(fixture.council_items.map((c) => c.background_pdfs.length)),
-  composite_award: fixture.composite_awards.length,
   sync_run: fixture.meta.sources.length,
   buyer: fixture.buyers.length,
   portal_listing: sum(fixture.buyers.map((b) => b.portal_listings?.length ?? 0)),
@@ -311,7 +290,7 @@ mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(fixture, null, 2) + '\n');
 console.log(
   `wrote ${OUT} — ${fixture.solicitations.length} solicitations, ${fixture.council_items.length} council items, `
-  + `${fixture.noncompetitive.length} noncompetitive, ${fixture.composite_awards.length} composite lines, `
+  + `${fixture.noncompetitive.length} noncompetitive, `
   + `${fixture.suspended_firms.length} suspended firms, ${fixture.capital_projects.length} capital projects, `
   + `${fixture.suppliers.length} suppliers, ${fixture.buyers.length} buyers`,
 );

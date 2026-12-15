@@ -25,7 +25,7 @@ describe('/data/ page', () => {
       .map((_, el) => $(el).text())
       .get()
       .join(' | ');
-    expect(headings).toContain('Five disjoint keyspaces');
+    expect(headings).toContain('Four disjoint keyspaces');
     expect(headings).toContain('Three amount tiers');
     expect(headings).toContain('dedupe');
     expect(headings).toContain('HST basis');
