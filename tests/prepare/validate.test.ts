@@ -53,7 +53,6 @@ function makeValidDoc(): any {
       },
     ],
     capital_projects: [],
-    composite_awards: [],
     council_items: [
       {
         reference: '2024.GG9.10',
@@ -126,10 +125,8 @@ describe('validateExport', () => {
   it('flags rows missing identity fields', () => {
     const raw = makeValidDoc();
     raw.noncompetitive = [{ supplier_name_raw: 'Acme' }];
-    raw.composite_awards = [{ id: 1 }];
     const problems = problemsOf(raw);
     expect(problems).toContain('noncompetitive[0].workspace_number: missing or not a string');
-    expect(problems).toContain('composite_awards[0].call_number: missing or not a string');
   });
 
   it('names the problem count in the error message', () => {
@@ -138,7 +135,15 @@ describe('validateExport', () => {
     expect(() => validateExport(raw)).toThrow(ExportShapeError);
     expect(() => validateExport(raw)).toThrow(/1 problem\(s\)/);
   });
+
+  it('accepts an export without composite_awards (retired in backend #386)', () => {
+    const raw = makeValidDoc();
+    delete raw.composite_awards;
+    expect(() => validateExport(raw)).not.toThrow();
+  });
 });
+
+
 
 
 it('rejects malformed optional buyer arrays instead of silently omitting them', () => {

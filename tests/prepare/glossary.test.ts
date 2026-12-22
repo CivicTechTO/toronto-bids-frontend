@@ -29,7 +29,6 @@ describe('GLOSSARY', () => {
       'bid',
       'non-competitive',
       'buyer',
-      'composite-award',
     ]) {
       expect(GLOSSARY_BY_ID[id], `missing glossary entry "${id}"`).toBeDefined();
     }

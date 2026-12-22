@@ -70,7 +70,6 @@ describe('plain-language layer (#11)', () => {
       'suppliers',
       'noncompetitive',
       'council',
-      'calls',
       'buyers',
     ]) {
       const bodyText = loadPage(page)('main').text().toLowerCase();

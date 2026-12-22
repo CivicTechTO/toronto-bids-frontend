@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 import { buildBridge, buildSupplierRollups } from '../../src/prepare/links.ts';
 import type {
   BidRow,
-  CompositeAward,
   CouncilItem,
   DedupedAward,
   ExportDoc,
@@ -154,24 +153,6 @@ function supplier(over: Partial<SupplierRec>): SupplierRec {
   };
 }
 
-function composite(over: Partial<CompositeAward>): CompositeAward {
-  return {
-    id: 7,
-    call_number: '3405-10-3197',
-    call_number_raw: null,
-    reference: '2010.BA45.9',
-    title: 'Supply of winter sand',
-    supplier_name_raw: 'ACME PAVING LTD',
-    supplier_id: 41,
-    award_value: '$50,000.00',
-    award_value_numeric: 50000,
-    source: 'council_composite',
-    first_seen: '2024-01-01',
-    last_seen: '2026-07-17',
-    ...over,
-  };
-}
-
 function noncomp(over: Partial<NonCompetitive>): NonCompetitive {
   return {
     workspace_number: 'WS-2024-0042',
@@ -214,7 +195,6 @@ function makeDoc(over: Partial<ExportDoc>): ExportDoc {
     suspended_firms: [],
     suppliers: [],
     capital_projects: [],
-    composite_awards: [],
     council_items: [],
     unlinked_ariba_postings: [],
     unlinked_awards: [],
@@ -238,13 +218,11 @@ describe('buildSupplierRollups', () => {
     const idle = rollups.get('idle-corp')!;
     expect(idle.supplier.display_name).toBe('Idle Corp');
     expect(idle.awards).toEqual([]);
-    expect(idle.compositeAwards).toEqual([]);
     expect(idle.noncompetitive).toEqual([]);
     expect(idle.bids).toEqual([]);
     expect(idle.suspended).toEqual([]);
     expect(idle.totals).toEqual({
       cityAwards: { total: 0, counted: 0, skipped: 0 },
-      composite: { total: 0, counted: 0, skipped: 0 },
       noncompetitive: { total: 0, counted: 0, skipped: 0 },
     });
   });
@@ -294,14 +272,10 @@ describe('buildSupplierRollups', () => {
     expect(acme.totals.cityAwards).toEqual({ total: 100000, counted: 1, skipped: 2 });
   });
 
-  it('keeps per-keyspace totals separate — cityAwards, composite, noncompetitive never merged', () => {
+  it('keeps per-keyspace totals separate — cityAwards, noncompetitive never merged', () => {
     const doc = makeDoc({
       solicitations: [sol()],
       suppliers: [supplier({ supplier_id: 41 })],
-      composite_awards: [
-        composite({ supplier_id: 41, award_value_numeric: 50000 }),
-        composite({ supplier_id: 41, id: 8, award_value: '31.65/MT', award_value_numeric: null }),
-      ],
       noncompetitive: [noncomp({ supplier_id: 41, contract_amount_numeric: 75000 })],
     });
     const dedupedByDoc = new Map([
@@ -309,13 +283,11 @@ describe('buildSupplierRollups', () => {
     ]);
     const rollups = buildSupplierRollups(doc, new Map([[41, 'acme-paving-ltd']]), dedupedByDoc);
     const acme = rollups.get('acme-paving-ltd')!;
-    expect(acme.compositeAwards).toHaveLength(2);
     expect(acme.noncompetitive).toHaveLength(1);
     expect(acme.totals.cityAwards).toEqual({ total: 1000000, counted: 1, skipped: 0 });
-    expect(acme.totals.composite).toEqual({ total: 50000, counted: 1, skipped: 1 });
     expect(acme.totals.noncompetitive).toEqual({ total: 75000, counted: 1, skipped: 0 });
-    // exactly three per-keyspace results; no combined figure exists
-    expect(Object.keys(acme.totals).sort()).toEqual(['cityAwards', 'composite', 'noncompetitive']);
+    // exactly two per-keyspace results; no combined figure exists
+    expect(Object.keys(acme.totals).sort()).toEqual(['cityAwards', 'noncompetitive']);
   });
 
   it('gathers bids from council items, solicitation-nested bids, and unlinked_bids', () => {

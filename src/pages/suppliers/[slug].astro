@@ -154,38 +154,6 @@ const soleBids = rollup.bids.filter(isSoleBidder);
       <p>No City award lines recorded.</p>
     )}
 
-    <h3>Composite awards 2009–2012 ({rollup.compositeAwards.length})</h3>
-    {rollup.compositeAwards.length > 0 ? (
-      <>
-        <p>Total: {totalLine(rollup.totals.composite)}</p>
-        <table>
-          <thead>
-            <tr><th>Call</th><th>Title</th><th>Amount</th></tr>
-          </thead>
-          <tbody>
-            {rollup.compositeAwards.map((ca) => (
-              <tr>
-                <td>
-                  <a href={href(`/calls/${ca.call_number}/`)}>
-                    Call {ca.call_number}
-                  </a>
-                </td>
-                <td>{ca.title ?? '—'}</td>
-                <td>
-                  <AmountCell
-                    raw={ca.award_value}
-                    numeric={ca.award_value_numeric}
-                  />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    ) : (
-      <p>No composite award lines (the 2009–2012 record type).</p>
-    )}
-
     <h3>Non-competitive contracts ({rollup.noncompetitive.length})</h3>
     {rollup.noncompetitive.length > 0 ? (
       <>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AwardRow, BidRow, CompositeAward, CouncilItem, ExportDoc, Solicitation } from '../../src/prepare/types';
+import type { AwardRow, BidRow, CouncilItem, ExportDoc, Solicitation } from '../../src/prepare/types';
 import { checkShrink, countsOf } from '../../src/prepare/guard';
 
 function award(over: Partial<AwardRow>): AwardRow {
@@ -37,19 +37,11 @@ function council(over: Partial<CouncilItem>): CouncilItem {
   };
 }
 
-function comp(id: number): CompositeAward {
-  return {
-    id, call_number: '3405-09-3197', call_number_raw: null, reference: null, title: null,
-    supplier_name_raw: 'Acme Ltd', supplier_id: 1, award_value: '$10.00', award_value_numeric: 10,
-    source: 'council_composite', first_seen: '2026-01-01', last_seen: '2026-07-18',
-  };
-}
-
 function exportDoc(over: Partial<ExportDoc>): ExportDoc {
   return {
     meta: { generated_at: '2026-07-18T05:30:00Z', counts: {}, sources: [] },
     solicitations: [], noncompetitive: [], suspended_firms: [], suppliers: [],
-    capital_projects: [], composite_awards: [], council_items: [],
+    capital_projects: [], council_items: [],
     unlinked_ariba_postings: [], unlinked_awards: [], unlinked_bids: [], buyers: [], ...over,
   };
 }
@@ -75,7 +67,6 @@ describe('countsOf', () => {
         { supplier_id: 1, supplier_key: 'ACME LTD', display_name: 'Acme Ltd', variants: [], first_seen: '2026-01-01', last_seen: '2026-07-18' },
         { supplier_id: 2, supplier_key: 'ZETA CORP', display_name: 'Zeta Corp', variants: [], first_seen: '2026-01-01', last_seen: '2026-07-18' },
       ],
-      composite_awards: [comp(1), comp(2), comp(3)],
     });
     expect(countsOf(d)).toEqual({
       solicitations: 2,
@@ -84,7 +75,6 @@ describe('countsOf', () => {
       noncompetitive: 1,
       suppliers: 2,
       council_items: 1,
-      composite_awards: 3,
       portal_listings: 0,
       award_publications: 0,
       published_awards: 0,
@@ -122,6 +112,18 @@ describe('checkShrink', () => {
   it('reports every violated key', () => {
     expect(checkShrink({ bids: 100, awards: 100 }, { bids: 1, awards: 1 })).toHaveLength(2);
   });
+
+  it('ignores a retired key that disappears (composite_awards, backend #386)', () => {
+    const previous = { solicitations: 100, composite_awards: 300 };
+    const current = { solicitations: 100 };
+    expect(checkShrink(previous, current)).toEqual([]);
+  });
+
+  it('ignores the retired buyer publication keys (backend #386)', () => {
+    const previous = { portal_listings: 5709, award_publications: 521, published_awards: 520 };
+    const current = { portal_listings: 5721, award_publications: 0, published_awards: 0 };
+    expect(checkShrink(previous, current)).toEqual([]);
+  });
 });
 
 
@@ -135,5 +137,8 @@ it('guards portal listings and published awards separately from City headline co
   const cityOnly = countsOf({ ...doc, buyers: [] });
   expect(counts.awards).toBe(cityOnly.awards);
   expect(counts.solicitations).toBe(cityOnly.solicitations);
-  expect(checkShrink({ portal_listings: 10, published_awards: 10 }, counts)).toHaveLength(2);
+  // published_awards is retired (backend #386); portal listings are still guarded.
+  const violations = checkShrink({ portal_listings: 10, published_awards: 10 }, counts);
+  expect(violations).toHaveLength(1);
+  expect(violations[0]).toContain('portal_listings');
 });

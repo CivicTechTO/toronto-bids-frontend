@@ -177,7 +177,7 @@ describe('/suppliers/{slug}/ profile page', () => {
     const $ = loadPage(`suppliers/${supplierSlug(awarded.supplier_key)}`);
     const text = $('body').text();
     expect(text).toContain('City awards');
-    expect(text).toContain('Composite awards');
+    expect(text).not.toContain('Composite awards');
     expect(text).toContain('Non-competitive contracts');
     expect(text).toContain('kept separate by record type and never merged');
     expect(text).toContain('undercount');
